@@ -2,7 +2,7 @@ name: easy_life_club
 description: A new Flutter project.
 publish_to: "none"
 
-version: 1.5.7+64
+version: 1.5.8+65
 
 environment:
   sdk: ">=3.2.0-134.1.beta <4.0.0"
@@ -11,12 +11,12 @@ dependencies:
   cached_network_image: ^3.4.1
   carousel_slider: ^5.0.0
   chewie: ^1.8.0
-  cloud_firestore: ^5.0.0      # <--- AGREGADO PARA LEER VEHICLES
+  cloud_firestore: ^7.2.0      # <--- AGREGADO PARA LEER VEHICLES
   cupertino_icons: ^1.0.2
-  firebase_analytics: ^11.3.0
-  firebase_core: ^3.4.0
-  firebase_crashlytics: ^4.1.0
-  firebase_messaging: ^15.1.0
+  firebase_analytics: ^13.1.0
+  firebase_core: ^5.2.0
+  firebase_crashlytics: ^6.1.0
+  firebase_messaging: ^17.1.0
   flutter:
     sdk: flutter
   flutter_dotenv: ^5.1.0

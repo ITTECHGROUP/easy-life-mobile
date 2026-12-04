@@ -139,15 +139,42 @@ class _DiagnosticsFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Account ID, so the panel can send a test push to just this user.
+    final id = Provider.of<AuthProvider>(context).user['id']?.toString();
+    final small = GoogleFonts.poppins(fontSize: 11, letterSpacing: 1.2, color: AppTheme.secondary);
     return GestureDetector(
       onLongPress: () => showDialog(context: context, builder: (_) => const _PushDiagnosticsDialog()),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
-        child: Center(
-          child: Text(
-            'EASY LIFE CLUB',
-            style: GoogleFonts.poppins(fontSize: 11, letterSpacing: 2.4, color: AppTheme.secondary),
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'EASY LIFE CLUB',
+              style: GoogleFonts.poppins(fontSize: 11, letterSpacing: 2.4, color: AppTheme.secondary),
+            ),
+            if (id != null && id.isNotEmpty)
+              InkWell(
+                borderRadius: BorderRadius.circular(8),
+                onTap: () {
+                  Clipboard.setData(ClipboardData(text: id));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('User ID $id copied'), duration: const Duration(seconds: 2)),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text('User ID: $id', style: small),
+                      const SizedBox(width: 6),
+                      const Icon(Icons.copy_rounded, size: 14, color: AppTheme.secondary),
+                    ],
+                  ),
+                ),
+              ),
+          ],
         ),
       ),
     );
